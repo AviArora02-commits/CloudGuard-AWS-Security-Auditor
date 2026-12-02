@@ -1,0 +1,59 @@
+{
+  "users": [
+    {
+      "name": "demo-user",
+      "mfa": false
+    },
+    {
+      "name": "protected-user",
+      "mfa": true
+    }
+  ],
+  "policies": [
+    {
+      "name": "demo-admin",
+      "document": {
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": "*",
+            "Resource": "*"
+          }
+        ]
+      }
+    }
+  ],
+  "buckets": [
+    {
+      "name": "demo-bucket",
+      "block": false,
+      "private_policy": true,
+      "encrypted": true
+    }
+  ],
+  "account_block": true,
+  "groups": [
+    {
+      "name": "demo-group",
+      "rules": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 22,
+          "ToPort": 22,
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "volumes": [
+    {
+      "name": "demo-volume",
+      "encrypted": false
+    }
+  ],
+  "trail": null
+}
